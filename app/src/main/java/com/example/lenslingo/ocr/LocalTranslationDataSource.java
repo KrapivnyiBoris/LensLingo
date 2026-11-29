@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import com.example.lenslingo.R;
 import com.example.lenslingo.data.model.OcrWord;
+import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.mlkit.common.model.DownloadConditions;
 import com.google.mlkit.common.model.RemoteModelManager;
@@ -31,6 +32,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 public class LocalTranslationDataSource {
 
@@ -102,10 +104,15 @@ public class LocalTranslationDataSource {
 
         boolean downloaded = false;
         try {
-            downloaded = Tasks.await(RemoteModelManager.getInstance()
-                    .isModelDownloaded(new TranslateRemoteModel.Builder(source).build()));
+            RemoteModelManager mm = RemoteModelManager.getInstance();
+            boolean src = Tasks.await(mm.isModelDownloaded(
+                    new TranslateRemoteModel.Builder(source).build()));
+            boolean tgt = Tasks.await(mm.isModelDownloaded(
+                    new TranslateRemoteModel.Builder(TranslateLanguage.UKRAINIAN).build()));
+            downloaded = src && tgt;
         } catch (Exception ignored) {
         }
+
         if (!downloaded && !isOnline()) {
             OcrLog.d("Translate model missing and no network");
             out.notice = appContext.getString(R.string.notice_download);
@@ -120,11 +127,16 @@ public class LocalTranslationDataSource {
                 .setTargetLanguage(TranslateLanguage.UKRAINIAN)
                 .build());
 
+        Task<Void> download = translator.downloadModelIfNeeded(new DownloadConditions.Builder().build());
         try {
             long t0 = System.currentTimeMillis();
-            Tasks.await(translator.downloadModelIfNeeded(new DownloadConditions.Builder().build()),
-                    60, TimeUnit.SECONDS);
+            Tasks.await(download, 90, TimeUnit.SECONDS);
             OcrLog.d("Translate model ready in " + (System.currentTimeMillis() - t0) + " ms");
+        } catch (TimeoutException e) {
+            // Завантаження триває у фоні: не закриваємо translator, щоб воно не перервалось
+            download.addOnCompleteListener(t -> translator.close());
+            out.notice = appContext.getString(R.string.notice_download_in_progress);
+            return out;
         } catch (Exception e) {
             OcrLog.d("Translate model unavailable: " + e);
             out.notice = appContext.getString(R.string.notice_download);
@@ -263,7 +275,9 @@ public class LocalTranslationDataSource {
                 appContext.getSystemService(Context.CONNECTIVITY_SERVICE);
         Network network = cm.getActiveNetwork();
         if (network == null) return false;
-        NetworkCapabilities caps = cm.getNetworkCapabilities(network);
-        return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
+        return capabilities != null
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">LensLingo</string>
+    <string name="app_name" translatable="false">LensLingo</string>
 
     <string name="scan_text">Scan text</string>
     <string name="my_dictionary">My dictionary</string>
@@ -88,4 +88,5 @@
     <string name="setting_online_suggestions">Online translation suggestions</string>
     <string name="setting_online_suggestions_desc">Sends a single dictionary word to Google Gemini to suggest translations. When off, you can only type your own.</string>
     <string name="suggestions_disabled">Online suggestions are turned off in Settings. You can type your own translation.</string>
+    <string name="notice_download_in_progress">The language pack is still downloading. Try again in a minute.</string>
 </resources>

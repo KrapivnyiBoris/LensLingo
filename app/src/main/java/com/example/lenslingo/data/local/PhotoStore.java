@@ -39,4 +39,11 @@ public final class PhotoStore {
         } catch (Exception ignored) {
         }
     }
+
+    public static void cleanCache(Context context) {
+        File[] files = context.getCacheDir().listFiles((d, name) -> name.endsWith(".jpg"));
+        if (files == null) return;
+        long limit = System.currentTimeMillis() - 60 * 60 * 1000;   // старші за годину
+        for (File f : files) if (f.lastModified() < limit) f.delete();
+    }
 }

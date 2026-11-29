@@ -41,7 +41,12 @@ public class OCRRepository {
     private final RemoteDataSource remoteDataSource;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final LocalTranslationDataSource translationSource;
-    private final String[] models = BuildConfig.GEMINI_MODELS.split("\\s*,\\s*");
+    private String[] models = BuildConfig.GEMINI_MODELS.split("\\s*,\\s*");
+
+    @androidx.annotation.VisibleForTesting
+    public void setModelsForTest(String... models) {
+        this.models = models;
+    }
 
     public OCRRepository(Context context) {
         appContext = context.getApplicationContext();
@@ -367,7 +372,8 @@ public class OCRRepository {
 
         NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
         return capabilities != null
-                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
     }
 
     private void flagSuspects(List<OcrWord> words) {

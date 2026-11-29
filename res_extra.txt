@@ -1,0 +1,225 @@
+﻿<resources>
+    <string name="app_name">LensLingo</string>
+
+    <string name="scan_text">Scan text</string>
+    <string name="my_dictionary">My dictionary</string>
+    <string name="stats">Stats</string>
+    <string name="search_words">Search words…</string>
+    <string name="start_training">Start training</string>
+    <string name="add_test_word">+ Test word (debug)</string>
+    <string name="back">Back</string>
+    <string name="delete_word">Delete word</string>
+    <string name="training">Training</string>
+    <string name="todays_progress">Today\'s progress</string>
+    <string name="words_left">%d words left</string>
+    <string name="show_answer">Show answer</string>
+    <string name="how_well">How well did you remember?</string>
+    <string name="forgot">Forgot</string>
+    <string name="perfect">Perfect</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm_title">Delete this word?</string>
+    <string name="delete_confirm_message">It will be removed from your dictionary together with its progress.</string>
+    <string name="cancel">Cancel</string>
+    <string name="words_learned">learned</string>
+    <string name="day_streak">day streak</string>
+    <string name="languages">languages</string>
+    <string name="reviewed_this_week">Words reviewed this week</string>
+    <string name="by_language">By language</string>
+    <string name="due_now">Due now</string>
+    <string name="results">Results</string>
+    <string name="tab_image">Image</string>
+    <string name="tab_text">Text</string>
+    <string name="original">ORIGINAL</string>
+    <string name="translation_label">TRANSLATION</string>
+    <string name="save_word">Save</string>
+    <string name="point_camera">Point camera at text to scan</string>
+    <string name="gallery">Gallery</string>
+    <string name="take_photo">Take photo</string>
+    <string name="flip_camera">Switch camera</string>
+    <string name="settings">Settings</string>
+    <string name="interface_language">Interface language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_ukrainian">Українська</string>
+    <string name="translation_note">Words are always translated into Ukrainian.</string>
+
+    <string name="session_complete">Session complete! Great job.</string>
+    <string name="all_reviewed">All words reviewed for today!</string>
+    <string name="no_stats">No data yet. Start scanning words</string>
+    <string name="of_saved">of %d saved in your dictionary</string>
+    <string name="streak_today">Great, you have practiced today!</string>
+    <string name="streak_keep">Practice today to keep your streak going.</string>
+    <string name="streak_resume">Last activity was %d days ago. Resume your streak today!</string>
+    <string name="unknown">Unknown</string>
+    <string name="msg_word_saved">Word saved</string>
+    <string name="msg_word_exists">Word already in dictionary</string>
+    <string name="msg_no_translation">No translation available for this word</string>
+    <string name="msg_no_standalone">This word has no standalone translation</string>
+    <string name="msg_text_not_found">Text not found. Try another photo.</string>
+    <string name="msg_read_error">Could not read image.</string>
+    <string name="msg_camera_permission">Camera permission required</string>
+    <string name="msg_camera_error">Could not start camera</string>
+    <string name="msg_capture_error">Failed to capture photo</string>
+    <string name="show_context">Show photo</string>
+    <string name="notice_lang_unknown">Could not detect the language of the text, so offline translation is unavailable.</string>
+    <string name="notice_lang_unsupported">Offline translation is not available for language \"%s\".</string>
+    <string name="notice_download">Offline translation needs a one-time language pack download. Connect to the internet and try again.</string>
+    <string name="notice_online_busy">Online translation is busy, offline mode was used.</string>
+    <string name="notice_no_translation">No translations were produced for this text.</string>
+    <string name="toast_downloading">Downloading the language pack (%s), one time only…</string>
+    <string name="translation_label_offline">TRANSLATION (offline)</string>
+    <string name="edit_translation">Edit translation</string>
+    <string name="edit_translation_title">Your translation</string>
+    <string name="translation_hint">Translation</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="info_added">Added: %1$s</string>
+    <string name="info_next">Next review: %1$s</string>
+    <string name="info_reps">Successful reviews in a row: %1$d</string>
+    <string name="info_interval">Interval (days): %1$d</string>
+    <string name="suggestions_title">Suggestions</string>
+    <string name="suggestions_loading">Looking for suggestions…</string>
+    <string name="suggestions_offline">Suggestions are available online. You can type your own translation.</string>
+    <string name="suggestions_failed">Could not load suggestions. You can type your own translation.</string>
+    <string name="from_dictionary">From your dictionary</string>
+    <string name="dictionary_variant">In your dictionary: %s</string>
+    <string name="privacy">Privacy</string>
+    <string name="setting_online_translation">Online translation (Gemini)</string>
+    <string name="setting_online_translation_desc">Sends the photo and recognized words to Google Gemini for a more accurate translation. When off, everything is translated on your device.</string>
+    <string name="setting_online_suggestions">Online translation suggestions</string>
+    <string name="setting_online_suggestions_desc">Sends a single dictionary word to Google Gemini to suggest translations. When off, you can only type your own.</string>
+    <string name="suggestions_disabled">Online suggestions are turned off in Settings. You can type your own translation.</string>
+</resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_text">Сканувати текст</string>
+    <string name="my_dictionary">Мій словник</string>
+    <string name="stats">Статистика</string>
+    <string name="search_words">Пошук слів…</string>
+    <string name="start_training">Почати тренування</string>
+    <string name="add_test_word">+ Тестове слово</string>
+    <string name="back">Назад</string>
+    <string name="delete_word">Видалити слово</string>
+
+    <string name="training">Тренування</string>
+    <string name="todays_progress">Прогрес за сьогодні</string>
+    <string name="words_left">Залишилось слів: %d</string>
+    <string name="show_answer">Показати відповідь</string>
+    <string name="how_well">Наскільки добре ви пам\'ятали?</string>
+    <string name="forgot">Забув</string>
+    <string name="perfect">Ідеально</string>
+    <string name="delete">Видалити</string>
+    <string name="delete_confirm_title">Видалити це слово?</string>
+    <string name="delete_confirm_message">Його буде видалено зі словника разом із прогресом.</string>
+    <string name="cancel">Скасувати</string>
+    <string name="words_learned">слів вивчено</string>
+    <string name="day_streak">днів поспіль</string>
+    <string name="languages">мов</string>
+    <string name="reviewed_this_week">Повторено слів цього тижня</string>
+    <string name="by_language">За мовами</string>
+    <string name="due_now">Час повторити</string>
+
+    <string name="results">Результати</string>
+    <string name="tab_image">Фото</string>
+    <string name="tab_text">Текст</string>
+    <string name="original">ОРИГІНАЛ</string>
+    <string name="translation_label">ПЕРЕКЛАД</string>
+    <string name="save_word">Зберегти</string>
+    <string name="point_camera">Наведіть камеру на текст</string>
+    <string name="gallery">Галерея</string>
+    <string name="take_photo">Зробити фото</string>
+    <string name="flip_camera">Змінити камеру</string>
+
+    <string name="settings">Налаштування</string>
+    <string name="interface_language">Мова інтерфейсу</string>
+    <string name="lang_english">English</string>
+    <string name="lang_ukrainian">Українська</string>
+    <string name="translation_note">Слова завжди перекладаються українською.</string>
+
+    <string name="session_complete">Сесію завершено! Чудова робота.</string>
+    <string name="all_reviewed">На сьогодні всі слова повторено!</string>
+    <string name="no_stats">Поки що немає даних. Почніть сканувати слова</string>
+    <string name="of_saved">із %d збережених у словнику</string>
+    <string name="streak_today">Чудово, ви вже практикувались сьогодні!</string>
+    <string name="streak_keep">Тренуйтесь сьогодні, щоб не втратити серію.</string>
+    <string name="streak_resume">Остання активність була %d дн. тому. Відновіть серію сьогодні!</string>
+    <string name="unknown">Невідомо</string>
+    <string name="msg_word_saved">Слово збережено</string>
+    <string name="msg_word_exists">Слово вже є у словнику</string>
+    <string name="msg_no_translation">Для цього слова немає перекладу</string>
+    <string name="msg_no_standalone">Це слово не має самостійного перекладу</string>
+    <string name="msg_text_not_found">Текст не знайдено. Спробуйте інше фото.</string>
+    <string name="msg_read_error">Не вдалося прочитати зображення.</string>
+    <string name="msg_camera_permission">Потрібен дозвіл на камеру</string>
+    <string name="msg_camera_error">Не вдалося запустити камеру</string>
+    <string name="msg_capture_error">Не вдалося зробити фото</string>
+    <string name="show_context">Показати фото</string>
+    <string name="notice_lang_unknown">Не вдалося визначити мову тексту, тому офлайн-переклад недоступний.</string>
+    <string name="notice_lang_unsupported">Офлайн-переклад недоступний для мови \"%s\".</string>
+    <string name="notice_download">Офлайн-перекладу потрібне одноразове завантаження мовного пакета. Підключіться до інтернету й спробуйте ще раз.</string>
+    <string name="notice_online_busy">Онлайн-переклад зараз зайнятий, використано офлайн-режим.</string>
+    <string name="notice_no_translation">Для цього тексту не вдалося отримати переклад.</string>
+    <string name="toast_downloading">Завантаження мовного пакета (%s), лише один раз…</string>
+    <string name="translation_label_offline">ПЕРЕКЛАД (офлайн)</string>
+    <string name="edit_translation">Змінити переклад</string>
+    <string name="edit_translation_title">Ваш переклад</string>
+    <string name="translation_hint">Переклад</string>
+    <string name="save">Зберегти</string>
+    <string name="edit">Змінити</string>
+    <string name="info_added">Додано: %1$s</string>
+    <string name="info_next">Наступне повторення: %1$s</string>
+    <string name="info_reps">Успішних повторень поспіль: %1$d</string>
+    <string name="info_interval">Інтервал (днів): %1$d</string>
+    <string name="suggestions_title">Пропозиції</string>
+    <string name="suggestions_loading">Шукаємо варіанти…</string>
+    <string name="suggestions_offline">Пропозиції доступні онлайн. Можна ввести свій переклад.</string>
+    <string name="suggestions_failed">Не вдалося завантажити пропозиції. Можна ввести свій переклад.</string>
+    <string name="from_dictionary">Зі словника</string>
+    <string name="dictionary_variant">У словнику: %s</string>
+    <string name="privacy">Приватність</string>
+    <string name="setting_online_translation">Онлайн-переклад (Gemini)</string>
+    <string name="setting_online_translation_desc">Надсилає фото й розпізнані слова до Google Gemini для точнішого перекладу. Коли вимкнено, усе перекладається на вашому пристрої.</string>
+    <string name="setting_online_suggestions">Онлайн-пропозиції перекладу</string>
+    <string name="setting_online_suggestions_desc">Надсилає одне слово зі словника до Google Gemini, щоб запропонувати варіанти. Коли вимкнено, можна лише вводити свій переклад.</string>
+    <string name="suggestions_disabled">Онлайн-пропозиції вимкнено в налаштуваннях. Можна ввести свій переклад.</string>
+</resources>
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:localeConfig="@xml/locales_config"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LensLingo">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+    </application>
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+
+</manifest>

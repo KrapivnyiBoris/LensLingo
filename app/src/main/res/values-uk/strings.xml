@@ -90,4 +90,5 @@
     <string name="setting_online_suggestions">Онлайн-пропозиції перекладу</string>
     <string name="setting_online_suggestions_desc">Надсилає одне слово зі словника до Google Gemini, щоб запропонувати варіанти. Коли вимкнено, можна лише вводити свій переклад.</string>
     <string name="suggestions_disabled">Онлайн-пропозиції вимкнено в налаштуваннях. Можна ввести свій переклад.</string>
+    <string name="notice_download_in_progress">Мовний пакет ще завантажується. Спробуйте ще раз за хвилину.</string>
 </resources>

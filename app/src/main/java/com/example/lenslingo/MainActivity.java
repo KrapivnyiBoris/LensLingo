@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.lenslingo.data.local.PhotoStore;
 import com.example.lenslingo.ui.home.HomeFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -19,5 +20,7 @@ public class MainActivity extends AppCompatActivity {
                     .replace(R.id.fragment_container, new HomeFragment())
                     .commit();
         }
+
+        new Thread(() -> PhotoStore.cleanCache(getApplicationContext())).start();
     }
 }
