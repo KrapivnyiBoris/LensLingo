@@ -151,7 +151,6 @@
                         android:layout_marginTop="6dp"
                         android:lineSpacingExtra="4dp"
                         android:textColor="@color/ink"
-                        android:textIsSelectable="true"
                         android:textSize="16sp" />
 
                     <View

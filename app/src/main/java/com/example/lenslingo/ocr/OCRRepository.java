@@ -193,6 +193,7 @@ public class OCRRepository {
 
                         OcrResult result = new OcrResult(local.words, lang, true);
                         result.lineTranslations = toLineMap(lines, local.words);
+                        result.entities = local.entities;
                         callback.onSuccess(result, false);
                     }
 
@@ -284,6 +285,7 @@ public class OCRRepository {
 
             OcrResult result = new OcrResult(local.words, outcome.language, false);
             result.lineTranslations = outcome.lines;
+            result.entities = local.entities;
             result.notice = notice;
             callback.onSuccess(result, true);
         });

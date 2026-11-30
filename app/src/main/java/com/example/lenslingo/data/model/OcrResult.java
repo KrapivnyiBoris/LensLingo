@@ -16,6 +16,7 @@ public class OcrResult {
     public String notice;
     public Map<Integer, String> lineTranslations;
     public List<OcrWord> contextWords;
+    public List<String> entities = new ArrayList<>();
 
     public OcrResult(List<OcrWord> words, String sourceLanguage, boolean fromOnlineMode) {
         this.words = words;

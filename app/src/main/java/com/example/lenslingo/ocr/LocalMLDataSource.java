@@ -2,6 +2,7 @@ package com.example.lenslingo.ocr;
 
 import android.graphics.Point;
 import android.graphics.Rect;
+import android.util.Patterns;
 
 import com.example.lenslingo.data.model.OcrResult;
 import com.example.lenslingo.data.model.OcrWord;
@@ -14,6 +15,8 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class LocalMLDataSource {
     private static final float CONTEXT_MIN_CONFIDENCE = 0.6f;
@@ -26,6 +29,11 @@ public class LocalMLDataSource {
 
     private final TextRecognizer recognizer =
             TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+
+    private static final Pattern URL_STRICT = Pattern.compile(
+            "^(?:https?://|www\\.)\\S+$|^[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\."
+                    + "(?:com|org|net|edu|gov|info|eu|io|co|ua|de|fr|es|it|uk|pl)(?:/\\S*)?$",
+            Pattern.CASE_INSENSITIVE);
 
     public interface OcrCallback {
         void onSuccess(OcrResult result);
@@ -40,11 +48,13 @@ public class LocalMLDataSource {
                 .addOnSuccessListener(visionText -> {
                     List<OcrWord> words = new ArrayList<>();
                     List<OcrWord> contextWords = new ArrayList<>();
+                    List<String> entities = new ArrayList<>();
                     int lineIndex = 0;
 
                     for (Text.TextBlock block : visionText.getTextBlocks()) {
                         for (Text.Line line : block.getLines()) {
                             lineIndex++;
+                            collectEntities(line.getText(), entities);
                             float[] lineBox = toBox(line.getBoundingBox(), width, height);
 
                             for (Text.Element element : line.getElements()) {
@@ -88,9 +98,26 @@ public class LocalMLDataSource {
 
                     OcrResult parsed = new OcrResult(words, "auto", false);
                     parsed.contextWords = contextWords;
+                    parsed.entities = entities;
                     callback.onSuccess(parsed);
                 })
                 .addOnFailureListener(callback::onFailure);
+    }
+
+    private static void collectEntities(String text, List<String> out) {
+        Matcher url = Patterns.WEB_URL.matcher(text);
+        while (url.find()) {
+            String u = url.group().trim();
+            boolean afterAt = url.start() > 0 && text.charAt(url.start() - 1) == '@';
+            if (!afterAt && URL_STRICT.matcher(u).matches() && !out.contains(u)) out.add(u);
+        }
+        Matcher phone = Patterns.PHONE.matcher(text);
+        while (phone.find()) {
+            String p = phone.group().trim();
+            int digits = p.replaceAll("\\D", "").length();
+            boolean looksLikeDate = p.matches("\\d{1,2}[./\\-]\\d{1,2}[./\\-]\\d{2,4}");
+            if (digits >= 9 && digits <= 15 && !looksLikeDate && !out.contains(p)) out.add(p);
+        }
     }
 
     // Вирізає частину рамки між частками t0..t1 уздовж слова

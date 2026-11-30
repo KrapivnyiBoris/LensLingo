@@ -4,6 +4,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.RectF;
 import android.os.Bundle;
+import android.text.util.Linkify;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -187,7 +188,13 @@ public class ResultFragment extends Fragment {
             if (translated != null && !translated.isEmpty()) appendLine(translatedText, translated);
         }
 
-        ((TextView) root.findViewById(R.id.text_original)).setText(originalText);
+        if (result.entities != null && !result.entities.isEmpty()) {
+            appendLine(originalText, "");
+            for (String entity : result.entities) appendLine(originalText, entity);
+        }
+        TextView originalView = root.findViewById(R.id.text_original);
+        originalView.setText(originalText);
+        Linkify.addLinks(originalView, Linkify.WEB_URLS | Linkify.PHONE_NUMBERS);
         ((TextView) root.findViewById(R.id.text_translation_full)).setText(translatedText);
         ((TextView) root.findViewById(R.id.text_translation_label)).setText(
                 result.fromOnlineMode
